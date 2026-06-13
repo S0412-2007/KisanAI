@@ -1,4 +1,5 @@
 name: community-workflows
+
 on:
   issues:
     types: [opened]
@@ -10,8 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Welcome message
-        uses: actions-ecosystem/action-add-pr-comment@v1
+        uses: peter-evans/create-or-update-comment@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          message: |
+          issue-number: ${{ github.event.issue.number }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          body: |
             Thanks for your contribution! Please read the CONTRIBUTING.md and follow the PR template.
